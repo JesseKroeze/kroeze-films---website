@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koffie of thee · Kroezefilms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Archivo:wght@300;400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<script src="https://fast.wistia.com/player.js" async></script>
+<script src="https://fast.wistia.com/embed/z3repfn24a.js" async type="module"></script>
+<style>
+:root{--bg:#0B0B0B;--fg:#F2EFE9;--soft:#B9B5AE;--mute:#8C8882;--line:#262523;--accent:#E8A33D}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--soft);font-family:Archivo,system-ui,sans-serif;font-weight:300;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.mono{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--mute)}
+header{height:64px;display:flex;justify-content:space-between;align-items:center;padding:0 5vw;border-bottom:1px solid var(--line)}
+.logo{font-family:'Archivo Narrow',sans-serif;font-weight:700;font-size:16px;letter-spacing:.35em;color:var(--fg)}
+.back:hover{color:var(--accent)}
+main{padding:6vh 5vw 10vh}
+h1{font-family:'Archivo Narrow',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--fg);font-size:clamp(36px,6vw,80px);line-height:1;margin:14px 0 36px}
+.player{background:#000;border-top:20px solid #000;border-bottom:20px solid #000}
+.info{display:grid;grid-template-columns:1fr 2fr;gap:6vw;margin-top:56px}
+.info dl{display:grid;grid-template-columns:auto 1fr;gap:10px 24px}
+.info dt{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--mute)}
+.info dd{color:var(--fg)}
+.info p{font-size:18px;max-width:60ch}
+.info p+p{margin-top:16px}
+.next{display:inline-block;margin-top:64px;border:1px solid var(--accent);color:var(--accent);padding:16px 28px;font-size:13px;letter-spacing:.15em;text-transform:uppercase}
+.next:hover{background:var(--accent);color:#0B0B0B}
+@media(max-width:760px){.info{grid-template-columns:1fr}}
+footer{padding:28px 5vw;border-top:1px solid var(--line);background:#000}
+</style>
+</head>
+<body>
+<header><a class="logo" href="../index.html">KROEZEFILMS</a><a class="mono back" href="../index.html#work">← All work</a></header>
+<main>
+<span class="mono">Project 04</span>
+<h1>Koffie of thee</h1>
+<div class="player"><wistia-player media-id="z3repfn24a" aspect="1.7777777777777777"></wistia-player></div>
+<div class="info">
+<dl><dt>Client</dt><dd>Koffie of thee</dd><dt>Role</dt><dd>Concept, direction &amp; production<br><span class="mono">Idea · Direction · Camera · Edit</span></dd><dt>Type</dt><dd>Brand film</dd><dt>Year</dt><dd>2026, June</dd></dl>
+<div></div>
+</div>
+<a class="next" href="mailto:jesse@kroezefilms.nl">Plan an introduction call</a>
+</main>
+<footer><span class="mono">© 2026 Kroezefilms</span></footer>
+</body>
+</html>
