@@ -60,7 +60,7 @@ footer{padding:28px 5vw;display:flex;justify-content:space-between;flex-wrap:wra
 
 <section id="work"><span class="mono">01 · Selected work</span><h2>Work</h2>
 <div class="grid">
-<a class="card" href="https://jessekroeze.wistia.com/s/ycmmebxt4f2i1yr" target="_blank" rel="noopener"><div class="thumb mono" style="color:var(--accent)">▶ Watch film</div><h3>[Brand] — [Title]</h3><div class="meta"><b>Role:</b> Director · Project 01</div></a>
+<a class="card" href="#" data-video="ycmmebxt4f2i1yr"><div class="thumb mono" style="color:var(--accent)">▶ Watch film</div><h3>[Brand] — [Title]</h3><div class="meta"><b>Role:</b> Director · Project 01</div></a>
 <div class="card"><div class="thumb mono">[Still]</div><h3>[Brand] — [Title]</h3><div class="meta"><b>Role:</b> Director · Reel · 2026</div></div>
 <div class="card"><div class="thumb mono">[Still]</div><h3>[Brand] — [Title]</h3><div class="meta"><b>Role:</b> Director · Production · 2025</div></div>
 <div class="card"><div class="thumb mono">[Still]</div><h3>[Brand] — [Title]</h3><div class="meta"><b>Role:</b> Director · Commercial · 2025</div></div>
@@ -82,11 +82,19 @@ footer{padding:28px 5vw;display:flex;justify-content:space-between;flex-wrap:wra
 <span class="mail">jesse@kroezefilms.nl</span></section>
 
 <footer><span class="mono">© 2026 Kroezefilms</span><span class="mono"><a id="ig" href="https://www.instagram.com/kroezefilms/">Instagram</a> · <a id="li" href="https://www.linkedin.com/in/jesse-kroeze-950210451/">LinkedIn</a></span></footer>
+<div id="modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:20;align-items:center;justify-content:center;padding:5vw"><button id="close" style="position:absolute;top:20px;right:5vw;background:none;border:0;color:var(--fg);font:500 12px 'JetBrains Mono',monospace;letter-spacing:.15em;cursor:pointer">CLOSE ✕</button><div style="width:100%;max-width:1100px;aspect-ratio:16/9"><iframe id="vid" style="width:100%;height:100%;border:0" allow="autoplay; fullscreen" allowfullscreen></iframe></div></div>
 <script>
 (function(){var el=document.getElementById('tc'),fps=24,t0=performance.now();
 function p(n){return String(n).padStart(2,'0')}
 function tick(){var f=Math.floor((performance.now()-t0)/1000*fps),fr=f%fps,s=Math.floor(f/fps),m=Math.floor(s/60),h=Math.floor(m/60);
 el.textContent=p(h)+':'+p(m%60)+':'+p(s%60)+':'+p(fr);requestAnimationFrame(tick)}tick()})();
+</script>
+<script>
+(function(){var m=document.getElementById('modal'),v=document.getElementById('vid');
+document.querySelectorAll('[data-video]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();v.src='https://fast.wistia.net/embed/iframe/'+a.dataset.video+'?autoPlay=true';m.style.display='flex'})});
+function c(){m.style.display='none';v.src=''}
+document.getElementById('close').onclick=c;m.addEventListener('click',function(e){if(e.target===m)c()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')c()})})();
 </script>
 </body>
 </html>
