@@ -44,18 +44,69 @@ h2{font-family:'Archivo Narrow',sans-serif;font-weight:600;text-transform:upperc
 .contact .cta:hover{background:var(--accent);color:#0B0B0B}
 .contact .mail{display:block;margin-top:28px;font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--soft)}
 footer{padding:28px 5vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);background:#000}
+
+.still{position:relative;overflow:hidden;background:#000}
+.still>*:not(.reel){position:relative;z-index:1}
+.reel{position:absolute;inset:0;z-index:0;pointer-events:none}
+.reel-in{position:absolute;left:50%;top:50%;width:max(100%,calc(100vh*1.7778));height:max(100%,calc(100vw*.5625));transform:translate(-50%,-50%)}
+.reel-in wistia-player{width:100%;height:100%;display:block}
+.shade{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.25),transparent 40%,rgba(0,0,0,.7))}
+.still h1 .ln{display:block}
+/* intro */
+#intro{position:fixed;inset:0;z-index:50;background:#000;display:flex;align-items:center;justify-content:center}
+#intro .word{display:flex;gap:2.2vw;font:700 10vw/1 'Archivo Narrow',sans-serif;text-transform:uppercase;color:var(--fg);animation:izoom 2.3s cubic-bezier(.5,0,.9,.4) forwards}
+#intro .grp{display:flex;letter-spacing:.04em}
+#intro .mask{display:inline-block;overflow:hidden;padding:0 .02em;line-height:1.05}
+#intro .ch{display:inline-block;transform:translateY(110%) skewY(8deg);animation:irise .55s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(.2s + var(--i)*.055s)}
+#intro .ch.amb{color:var(--accent);text-shadow:0 0 2vw rgba(232,163,61,.35)}
+#intro .shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 42%,rgba(255,255,255,.55) 50%,transparent 58%) no-repeat;background-size:250% 100%;background-position:130% 0;mix-blend-mode:overlay;opacity:0;animation:ishine .7s cubic-bezier(.5,0,.2,1) 1.45s forwards}
+#intro .streak{position:absolute;left:-40%;top:50%;width:60%;height:.3vw;margin-top:-.15vw;border-radius:50%;background:radial-gradient(ellipse at center,#fff 0%,#ffd9a0 18%,rgba(232,163,61,.7) 40%,transparent 70%);opacity:0;mix-blend-mode:screen;animation:isweep .7s cubic-bezier(.5,0,.2,1) 1.45s forwards}
+#intro .skip{position:absolute;right:5vw;bottom:5vh;background:none;border:0;color:var(--mute);font:400 11px 'JetBrains Mono',monospace;letter-spacing:.2em;cursor:pointer}
+#intro .skip:hover{color:var(--accent)}
+#flash{position:fixed;inset:0;background:#fff;z-index:60;pointer-events:none;opacity:0}
+#flash.on{animation:iflash .7s ease-out}
+body.intro-done .still .reel-in{animation:ipunch 1.4s cubic-bezier(.16,1,.3,1)}
+body.intro-done .still h1 .ln{animation:iup .8s cubic-bezier(.16,1,.3,1) both}
+body.intro-done .still h1 .ln+.ln{animation-delay:.12s}
+@keyframes izoom{75%{transform:scale(1.04)}100%{transform:scale(1.25)}}
+@keyframes irise{to{transform:none}}
+@keyframes ishine{0%{opacity:1;background-position:130% 0}100%{opacity:1;background-position:-30% 0}}
+@keyframes isweep{0%{left:-40%;opacity:0}20%{opacity:1}80%{opacity:1}100%{left:90%;opacity:0}}
+@keyframes iflash{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
+@keyframes ipunch{from{transform:translate(-50%,-50%) scale(1.3)}to{transform:translate(-50%,-50%) scale(1)}}
+@keyframes iup{from{opacity:0;transform:translateY(40%)}to{opacity:1;transform:none}}
 </style>
 <script src="https://fast.wistia.com/player.js" async></script>
 <script src="https://fast.wistia.com/embed/rskwoatrgy.js" async type="module"></script>
 </head>
 <body>
+<div id="intro" hidden><div class="word"><div class="grp" id="g1"></div><div class="grp" id="g2"></div></div><div class="shine"></div><div class="streak"></div><button class="skip" id="skip">SKIP ▸</button></div>
+<div id="flash"></div>
+<script>
+(function(){
+var intro=document.getElementById('intro'),seen=false;
+try{seen=sessionStorage.getItem('kf-intro')==='1'}catch(e){}
+if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches){intro.remove();return}
+try{sessionStorage.setItem('kf-intro','1')}catch(e){}
+intro.hidden=false;document.documentElement.style.overflow='hidden';
+var GL='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/+',chars=[],timers=[];
+function build(id,w,o){var el=document.getElementById(id);w.split('').forEach(function(c,i){var m=document.createElement('span');m.className='mask';var s=document.createElement('span');s.className='ch';s.dataset.c=c;s.textContent=c;s.style.setProperty('--i',o+i);m.appendChild(s);el.appendChild(m);chars.push(s)})}
+build('g1','KROEZE',0);build('g2','FILMS',6);
+function later(f,ms){timers.push(setTimeout(f,ms))}
+chars.forEach(function(s,i){var a=200+i*55,b=a+350+Math.random()*180;for(var t=a;t<b;t+=45)later(function(){s.textContent=GL[Math.floor(Math.random()*GL.length)]},t);later(function(){s.textContent=s.dataset.c},b)});
+chars.slice(6).forEach(function(s,i){later(function(){s.classList.add('amb')},1250+i*60)});
+function done(flash){timers.forEach(clearTimeout);if(flash){var f=document.getElementById('flash');f.classList.add('on');setTimeout(function(){f.remove()},800)}intro.remove();document.documentElement.style.overflow='';document.body.classList.add('intro-done')}
+later(function(){done(true)},2250);
+document.getElementById('skip').onclick=function(){done(false)};
+})();
+</script>
 <header><a class="logo" href="#top">KROEZEFILMS</a>
 <nav><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
 
 <div class="hero" id="top">
 <div class="still">
-<span class="mono">[Still from your showreel · 2.39:1]</span>
-<h1>Stories<br>that sell.</h1>
+<div class="reel" aria-hidden="true"><div class="reel-in"><wistia-player media-id="rskwoatrgy" autoplay="true" muted="true" end-video-behavior="loop" controls-visible-on-load="false" playbar="false" big-play-button="false" play-button="false" volume-control="false" settings-control="false" fullscreen-control="false" aspect="1.7777777777777777"></wistia-player></div><div class="shade"></div></div>
+<h1><span class="ln">Stories</span><span class="ln">that sell.</span></h1>
 <p>Kroezefilms makes commercials, promos and brand films for companies that want to be remembered.</p>
 </div>
 <div class="bar"><span class="mono">Directed by Jesse Kroeze · <span id="tc" style="color:var(--accent)">00:00:00:00</span></span><a class="play" href="#work">▶ PLAY SHOWREEL</a></div>
