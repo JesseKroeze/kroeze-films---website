@@ -81,6 +81,19 @@ body.intro-done .still h1 .ln+.ln{animation-delay:.12s}
 .card:hover .view{opacity:1}
 .logo{display:flex;align-items:center;gap:14px}.logo img{height:28px;width:auto;display:block}
 @media(max-width:760px){.logo span{display:none}}
+.cform{max-width:820px;display:flex;flex-direction:column;gap:18px;margin-top:8px}
+.cform .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.cform .row{grid-template-columns:1fr}}
+.cform label{display:flex;flex-direction:column;gap:8px}
+.cform input,.cform select,.cform textarea{background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--fg);font:300 17px Archivo,sans-serif;padding:10px 0;outline:none;border-radius:0}
+.cform select option{background:#0B0B0B}
+.cform input:focus,.cform select:focus,.cform textarea:focus{border-bottom-color:var(--accent)}
+.cform textarea{resize:vertical}
+.cform .hp{display:none}
+.cform button{align-self:flex-start;background:none;cursor:pointer;font-family:inherit}
+.cform button:disabled{opacity:.5}
+.fstatus{margin-top:-4px;color:var(--soft)}
+.contact .mail a{color:var(--accent)}
 </style>
 <script src="https://fast.wistia.com/player.js" async></script>
 <script src="https://fast.wistia.com/embed/rskwoatrgy.js" async type="module"></script>
@@ -156,8 +169,27 @@ timers.push(setTimeout(function(){done(false)},6000));
 <p>Kroezefilms is my own production company. I'm growing towards commercials, and I take on all kinds of film projects along the way. [Your personal story and a photo of you on set go here.]</p></div></section>
 
 <section id="contact" class="contact"><span class="mono">04 · Contact</span><h2>Let's make something.</h2>
-<a class="cta" href="mailto:jesse@kroezefilms.nl">Plan an introduction call</a>
-<span class="mail">jesse@kroezefilms.nl</span></section>
+<form id="cform" class="cform" novalidate>
+<input type="hidden" name="access_key" value="WEB3FORMS_ACCESS_KEY">
+<input type="hidden" name="subject" value="New enquiry via kroezefilms.nl">
+<input type="hidden" name="from_name" value="Kroezefilms website">
+<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+<div class="row"><label><span class="mono">Name</span><input name="name" required autocomplete="name"></label><label><span class="mono">Email</span><input name="email" type="email" required autocomplete="email"></label></div>
+<div class="row"><label><span class="mono">Company</span><input name="company" autocomplete="organization"></label><label><span class="mono">Type of project</span><select name="project_type"><option>Commercial</option><option>Promo</option><option>Reel</option><option>Production</option><option>Something else</option></select></label></div>
+<label><span class="mono">Tell me about your project</span><textarea name="message" rows="5" required></textarea></label>
+<button class="cta" type="submit">Send message</button><span class="fstatus mono" id="fstatus" role="status"></span>
+</form>
+<span class="mail">Or email directly: <a href="mailto:jesse@kroezefilms.nl">jesse@kroezefilms.nl</a></span></section>
+<script>
+(function(){var f=document.getElementById('cform'),st=document.getElementById('fstatus');
+f.addEventListener('submit',function(e){e.preventDefault();
+ if(!f.checkValidity()){st.textContent='Please fill in your name, a valid email and a message.';f.reportValidity();return}
+ var b=f.querySelector('button');b.disabled=true;st.textContent='Sending…';
+ fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
+ .then(function(r){return r.json()}).then(function(j){if(j.success){f.reset();st.textContent='Thanks! I\'ll get back to you within 1–2 working days.'}else{st.textContent='Something went wrong. Please email jesse@kroezefilms.nl.'}})
+ .catch(function(){st.textContent='Something went wrong. Please email jesse@kroezefilms.nl.'})
+ .finally(function(){b.disabled=false})});})();
+</script>
 
 <footer><span class="mono">© 2026 Kroezefilms</span><span class="mono"><a id="ig" href="https://www.instagram.com/kroezefilms/">Instagram</a> · <a id="li" href="https://www.linkedin.com/in/jesse-kroeze-950210451/">LinkedIn</a></span></footer>
 <div id="modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:20;align-items:center;justify-content:center;padding:5vw"><button id="close" style="position:absolute;top:20px;right:5vw;background:none;border:0;color:var(--fg);font:500 12px 'JetBrains Mono',monospace;letter-spacing:.15em;cursor:pointer">CLOSE ✕</button><div style="width:100%;max-width:1100px;aspect-ratio:16/9"><iframe id="vid" style="width:100%;height:100%;border:0" allow="autoplay; fullscreen" allowfullscreen></iframe></div></div>
