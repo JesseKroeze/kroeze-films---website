@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kroezefilms – Stories that sell.</title>
 <meta name="description" content="Kroezefilms makes commercials, promos and brand films for companies that want to be remembered.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;500;600;700&family=Archivo:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -74,6 +77,8 @@ body.intro-done .still h1 .ln+.ln{animation-delay:.12s}
 .card{display:block;cursor:pointer}
 .card .view{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-end;padding:14px 18px;color:var(--accent);background:linear-gradient(transparent 60%,rgba(0,0,0,.55));opacity:0;transition:opacity .25s}
 .card:hover .view{opacity:1}
+.logo{display:flex;align-items:center;gap:14px}.logo img{height:28px;width:auto;display:block}
+@media(max-width:760px){.logo span{display:none}}
 </style>
 <script src="https://fast.wistia.com/player.js" async></script>
 <script src="https://fast.wistia.com/embed/rskwoatrgy.js" async type="module"></script>
@@ -97,7 +102,7 @@ t=setTimeout(function(){done(true)},1900);
 document.getElementById('skip').onclick=function(){done(false)};
 })();
 </script>
-<header><a class="logo" href="#top">KROEZEFILMS</a>
+<header><a class="logo" href="#top" aria-label="Kroezefilms home"><img src="assets/logo-light.svg" alt="" width="67" height="28"><span>KROEZEFILMS</span></a>
 <nav><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
 
 <div class="hero" id="top">
