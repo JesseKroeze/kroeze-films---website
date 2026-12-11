@@ -46,9 +46,9 @@ nav a:hover,footer a:hover{color:var(--accent)}
 .burger span{position:absolute;left:0;right:0;height:1.5px;background:var(--fg);transition:transform .3s,opacity .3s,top .3s;box-shadow:0 1px 6px rgba(0,0,0,.5)}
 .burger span:nth-child(1){top:2px}.burger span:nth-child(2){top:9px}.burger span:nth-child(3){top:16px}
 body.menu-open .burger span:nth-child(1){top:9px;transform:rotate(45deg)}body.menu-open .burger span:nth-child(2){opacity:0}body.menu-open .burger span:nth-child(3){top:9px;transform:rotate(-45deg)}
-#menu{position:fixed;inset:0;z-index:6;background:rgba(11,11,11,.96);display:flex;flex-direction:column;justify-content:center;padding:0 10vw;gap:2vh;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+#menu{position:fixed;inset:0;z-index:6;background:rgba(11,11,11,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;flex-direction:column;justify-content:center;padding:0 10vw;gap:2vh;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 body.menu-open #menu{opacity:1;visibility:visible}
-#menu a{font-family:'Archivo Narrow',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--fg);font-size:clamp(40px,7vw,88px);line-height:1.05;margin:0;opacity:1;transition:color .2s}
+#menu a{text-shadow:0 2px 16px rgba(0,0,0,.5);font-family:'Archivo Narrow',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--fg);font-size:clamp(40px,7vw,88px);line-height:1.05;margin:0;opacity:1;transition:color .2s}
 #menu a:hover{color:var(--accent)}
 body.menu-open header{background:transparent;backdrop-filter:none;z-index:8}
 .play{color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.15em}
