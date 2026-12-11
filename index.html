@@ -39,7 +39,18 @@ nav a:hover,footer a:hover{color:var(--accent)}
 .still{flex:1;background:var(--box);display:flex;flex-direction:column;justify-content:flex-end;padding:5vw;gap:14px;min-height:60vh}
 .still h1{font-family:'Archivo Narrow',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(44px,9vw,128px);line-height:.95;color:var(--fg)}
 .still p{max-width:52ch;font-size:18px}
-.bar{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:#000}
+.hero{position:relative}
+.bar{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;padding:0 5vw;background:transparent;z-index:2;pointer-events:none;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.bar .mono{color:var(--fg);opacity:.75}
+.burger{position:relative;z-index:7;width:28px;height:20px;background:none;border:0;cursor:pointer;padding:0}
+.burger span{position:absolute;left:0;right:0;height:1.5px;background:var(--fg);transition:transform .3s,opacity .3s,top .3s;box-shadow:0 1px 6px rgba(0,0,0,.5)}
+.burger span:nth-child(1){top:2px}.burger span:nth-child(2){top:9px}.burger span:nth-child(3){top:16px}
+body.menu-open .burger span:nth-child(1){top:9px;transform:rotate(45deg)}body.menu-open .burger span:nth-child(2){opacity:0}body.menu-open .burger span:nth-child(3){top:9px;transform:rotate(-45deg)}
+#menu{position:fixed;inset:0;z-index:6;background:rgba(11,11,11,.96);display:flex;flex-direction:column;justify-content:center;padding:0 10vw;gap:2vh;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+body.menu-open #menu{opacity:1;visibility:visible}
+#menu a{font-family:'Archivo Narrow',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--fg);font-size:clamp(40px,7vw,88px);line-height:1.05;margin:0;opacity:1;transition:color .2s}
+#menu a:hover{color:var(--accent)}
+body.menu-open header{background:transparent;backdrop-filter:none;z-index:8}
 .play{color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.15em}
 .play:hover{color:var(--fg)}
 section{padding:12vh 5vw;border-top:1px solid var(--line)}
@@ -152,7 +163,8 @@ timers.push(setTimeout(function(){done(false)},6000));
 })();
 </script>
 <header translate="no" class="notranslate"><a class="logo" href="#top" aria-label="kroezefilms home"><img src="assets/logo-light.svg" alt="kroezefilms logo" width="67" height="28"><span>KROEZEFILMS</span></a>
-<nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+<button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button></header>
+<nav id="menu" translate="no" class="notranslate" aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 
 <div class="hero" id="top">
 <div class="still">
@@ -160,7 +172,7 @@ timers.push(setTimeout(function(){done(false)},6000));
 <div class="vh"><h1>kroezefilms – cinematic video production by Jesse Kroeze</h1>
 <p>I make cinematic promo videos, brand films and social content for businesses that want to be remembered. Based in Deventer, working across the Netherlands.</p></div>
 </div>
-<div class="bar"><span class="mono notranslate" translate="no">A film by Jesse Kroeze · <span id="tc" style="color:var(--accent)">00:00:00:00</span></span><a class="play notranslate" translate="no" href="#work">▶ PLAY SHOWREEL</a></div>
+<div class="bar"><span class="mono notranslate" translate="no">A film by Jesse Kroeze · <span id="tc" style="color:var(--accent)">00:00:00:00</span></span></div>
 </div>
 
 <section id="work"><span class="mono">01 · Selected work</span><h2>Work</h2>
@@ -220,6 +232,12 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </script>
 <script>
 (function(){var h=document.querySelector('header'),hero=document.getElementById('top');function u(){h.classList.toggle('solid',window.scrollY>hero.offsetHeight-80)}addEventListener('scroll',u,{passive:true});u()})();
+</script>
+<script>
+(function(){var b=document.getElementById('burger'),m=document.getElementById('menu');function set(o){document.body.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o)}
+b.addEventListener('click',function(){set(!document.body.classList.contains('menu-open'))});
+m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})})();
 </script>
 </body>
 </html>
