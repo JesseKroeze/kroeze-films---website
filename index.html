@@ -172,13 +172,12 @@ timers.push(setTimeout(function(){done(false)},6000));
 <div class="vh"><h1>kroezefilms – cinematic video production by Jesse Kroeze</h1>
 <p>I make cinematic promo videos, brand films and social content for businesses that want to be remembered. Based in Deventer, working across the Netherlands.</p></div>
 </div>
-<div class="bar"><span class="mono notranslate" translate="no">A film by Jesse Kroeze · <span id="tc" style="color:var(--accent)">00:00:00:00</span></span></div>
 </div>
 
 <section id="work"><span class="mono">01 · Selected work</span><h2>Work</h2>
 <div class="grid">
 <a class="card" href="work/project-01.html"><div class="thumb" style="padding:0;overflow:hidden;position:relative"><wistia-player media-id="rskwoatrgy" role="img" aria-label="Promo video for Jort Filmt" autoplay="true" muted="true" end-video-behavior="loop" controls-visible-on-load="false" playbar="false" big-play-button="false" play-button="false" volume-control="false" settings-control="false" fullscreen-control="false" aspect="1.7777777777777777" style="width:100%;height:100%;pointer-events:none"></wistia-player><span class="view mono">View project →</span></div><h3>Jort Filmt</h3><div class="meta"><b>Promo</b></div></a>
-<a class="card" href="work/project-02.html"><div class="thumb" style="padding:0;overflow:hidden;position:relative"><wistia-player media-id="eeqn2ml06j" role="img" aria-label="Product promo (school project)" autoplay="true" muted="true" end-video-behavior="loop" controls-visible-on-load="false" playbar="false" big-play-button="false" play-button="false" volume-control="false" settings-control="false" fullscreen-control="false" aspect="1.7777777777777777" style="width:100%;height:100%;pointer-events:none"></wistia-player><span class="view mono">View project →</span></div><h3>Product promo</h3><div class="meta"><b>School project</b></div></a>
+<a class="card" href="work/project-02.html"><div class="thumb" style="padding:0;overflow:hidden;position:relative"><wistia-player media-id="eeqn2ml06j" role="img" aria-label="Product promo (spec project)" autoplay="true" muted="true" end-video-behavior="loop" controls-visible-on-load="false" playbar="false" big-play-button="false" play-button="false" volume-control="false" settings-control="false" fullscreen-control="false" aspect="1.7777777777777777" style="width:100%;height:100%;pointer-events:none"></wistia-player><span class="view mono">View project →</span></div><h3>Product promo</h3><div class="meta"><b>Spec project</b></div></a>
 <a class="card" href="work/project-03.html"><div class="thumb" style="padding:0;overflow:hidden;position:relative"><wistia-player media-id="ecvgedgxlg" role="img" aria-label="Film portrait of Benthe" autoplay="true" muted="true" end-video-behavior="loop" controls-visible-on-load="false" playbar="false" big-play-button="false" play-button="false" volume-control="false" settings-control="false" fullscreen-control="false" aspect="1.7777777777777777" style="width:100%;height:100%;pointer-events:none"></wistia-player><span class="view mono">View project →</span></div><h3>Benthe</h3><div class="meta"><b>Film portrait</b></div></a>
 <a class="card" href="work/project-04.html"><div class="thumb" style="padding:0;overflow:hidden;position:relative"><wistia-player media-id="z3repfn24a" role="img" aria-label="Brand film for Koffie of thee" autoplay="true" muted="true" end-video-behavior="loop" controls-visible-on-load="false" playbar="false" big-play-button="false" play-button="false" volume-control="false" settings-control="false" fullscreen-control="false" aspect="1.7777777777777777" style="width:100%;height:100%;pointer-events:none"></wistia-player><span class="view mono">View project →</span></div><h3>Koffie of thee</h3><div class="meta"><b>Brand film</b></div></a>
 </div></section>
@@ -213,13 +212,6 @@ f.addEventListener('submit',function(e){e.preventDefault();
 
 <footer><span class="mono notranslate" translate="no">© 2026 kroezefilms</span><span class="mono"><a id="ig" href="https://www.instagram.com/kroezefilms/">Instagram</a> · <a id="li" href="https://www.linkedin.com/in/jesse-kroeze-950210451/">LinkedIn</a></span></footer>
 <div id="modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:20;align-items:center;justify-content:center;padding:5vw"><button id="close" style="position:absolute;top:20px;right:5vw;background:none;border:0;color:var(--fg);font:500 12px 'JetBrains Mono',monospace;letter-spacing:.15em;cursor:pointer">CLOSE ✕</button><div style="width:100%;max-width:1100px;aspect-ratio:16/9"><iframe id="vid" title="Video player" style="width:100%;height:100%;border:0" allow="autoplay; fullscreen" allowfullscreen></iframe></div></div>
-<script>
-(function(){var el=document.getElementById('tc'),fps=24,t0=performance.now(),vp=document.querySelector('.reel wistia-player');
-function p(n){return String(n).padStart(2,'0')}
-function now(){var t=vp&&vp.currentTime;return(typeof t==='number'&&isFinite(t))?t:(performance.now()-t0)/1000}
-function tick(){var f=Math.floor(now()*fps),fr=f%fps,s=Math.floor(f/fps),m=Math.floor(s/60),h=Math.floor(m/60);
-el.textContent=p(h)+':'+p(m%60)+':'+p(s%60)+':'+p(fr);requestAnimationFrame(tick)}tick()})();
-</script>
 <script>
 (function(){var m=document.getElementById('modal'),v=document.getElementById('vid');
 document.querySelectorAll('[data-video]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();v.src='https://fast.wistia.net/embed/iframe/'+a.dataset.video+'?autoPlay=true';m.style.display='flex'})});
