@@ -29,11 +29,13 @@ html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--soft);font-family:Archivo,system-ui,sans-serif;font-weight:300;line-height:1.6}
 a{color:inherit;text-decoration:none}
 .mono{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--mute)}
-header{position:fixed;inset:0 0 auto 0;height:64px;display:flex;justify-content:space-between;align-items:center;padding:0 5vw;background:rgba(11,11,11,.85);backdrop-filter:blur(8px);z-index:5;border-bottom:1px solid var(--line)}
+header{position:fixed;inset:0 0 auto 0;height:64px;display:flex;justify-content:space-between;align-items:center;padding:0 5vw;background:transparent;z-index:5;transition:background .3s,backdrop-filter .3s;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+header.solid{background:rgba(11,11,11,.7);backdrop-filter:blur(8px);text-shadow:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .logo{font-family:'Archivo Narrow',sans-serif;font-weight:700;font-size:16px;letter-spacing:.35em}
-nav a{margin-left:28px;font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--soft);transition:color .2s}
+nav a{margin-left:22px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--fg);opacity:.85;transition:color .2s}
 nav a:hover,footer a:hover{color:var(--accent)}
-.hero{min-height:100vh;padding-top:64px;display:flex;flex-direction:column}
+.hero{min-height:100vh;display:flex;flex-direction:column}
 .still{flex:1;background:var(--box);display:flex;flex-direction:column;justify-content:flex-end;padding:5vw;gap:14px;min-height:60vh}
 .still h1{font-family:'Archivo Narrow',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(44px,9vw,128px);line-height:.95;color:var(--fg)}
 .still p{max-width:52ch;font-size:18px}
@@ -155,10 +157,10 @@ timers.push(setTimeout(function(){done(false)},6000));
 <div class="hero" id="top">
 <div class="still">
 <div class="reel" aria-hidden="true"><div class="reel-in"><wistia-player media-id="rskwoatrgy" role="img" aria-label="Showreel background: promo video for Jort Filmt" autoplay="true" muted="true" end-video-behavior="loop" controls-visible-on-load="false" playbar="false" big-play-button="false" play-button="false" volume-control="false" settings-control="false" fullscreen-control="false" aspect="1.7777777777777777"></wistia-player></div><div class="shade"></div></div>
-<h1><span class="ln">Stories</span><span class="ln">that sell.</span></h1>
-<p>I make cinematic promo videos, brand films and social content for businesses that want to be remembered. Based in Deventer, working across the Netherlands.</p>
+<div class="vh"><h1>kroezefilms – cinematic video production by Jesse Kroeze</h1>
+<p>I make cinematic promo videos, brand films and social content for businesses that want to be remembered. Based in Deventer, working across the Netherlands.</p></div>
 </div>
-<div class="bar"><span class="mono notranslate" translate="no">Directed by Jesse Kroeze · <span id="tc" style="color:var(--accent)">00:00:00:00</span></span><a class="play notranslate" translate="no" href="#work">▶ PLAY SHOWREEL</a></div>
+<div class="bar"><span class="mono notranslate" translate="no">A film by Jesse Kroeze · <span id="tc" style="color:var(--accent)">00:00:00:00</span></span><a class="play notranslate" translate="no" href="#work">▶ PLAY SHOWREEL</a></div>
 </div>
 
 <section id="work"><span class="mono">01 · Selected work</span><h2>Work</h2>
@@ -215,6 +217,9 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')c()})})();
 </script>
 <script>
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1),t=id?document.getElementById(id):null;if(!t)return;e.preventDefault();t.scrollIntoView({behavior:'smooth'});try{history.replaceState(null,'','#'+id)}catch(_){}});
+</script>
+<script>
+(function(){var h=document.querySelector('header'),hero=document.getElementById('top');function u(){h.classList.toggle('solid',window.scrollY>hero.offsetHeight-80)}addEventListener('scroll',u,{passive:true});u()})();
 </script>
 </body>
 </html>
