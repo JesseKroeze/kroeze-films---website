@@ -127,6 +127,8 @@ wistia-player[media-id='qoa0e1pp3r']:not(:defined){background:center / cover no-
 #menu .msoc a.soc{font-size:0;line-height:0;width:30px;height:30px;color:var(--fg);opacity:.85;text-shadow:none}
 #menu .msoc a.soc:hover{color:var(--accent);opacity:1}
 #menu .msoc svg{width:30px;height:30px}#menu .msoc a.soc.mail{width:auto;display:flex;align-items:center;gap:10px}#menu .msoc a.mail span{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1;letter-spacing:.04em;text-transform:none}#menu .msoc svg{flex:none}
+.mgap{display:none}
+@media(max-width:760px) and (orientation:portrait){header,header.solid{background:#000;backdrop-filter:none;text-shadow:none}header .logo img{filter:none}.logo span{display:inline;font-size:13px}.hero{min-height:0}.still{flex:none;min-height:0;height:56.25vw;margin-top:64px;padding:0}.reel-in{width:100%;height:100%}.mgap{display:flex;flex-direction:column;align-items:center;gap:18px;padding:44px 20px 40px}.mgap span{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;color:#aaa;text-align:center}.mgap i{width:1px;height:36px;background:linear-gradient(var(--accent),transparent)}}
 </style>
 <script src="https://fast.wistia.com/player.js" async></script>
 <script src="https://fast.wistia.com/embed/qoa0e1pp3r.js" async type="module"></script>
@@ -136,41 +138,6 @@ wistia-player[media-id='qoa0e1pp3r']:not(:defined){background:center / cover no-
 <script src="https://fast.wistia.com/embed/z3repfn24a.js" async type="module"></script>
 </head>
 <body>
-<div id="intro" hidden translate="no" class="notranslate"><div class="word" id="iword"></div><div class="ghost" id="ghost"><span id="gk">K</span><span id="gf">F</span></div><svg class="mark" viewBox="0 0 239 100" aria-hidden="true"><g stroke="#F2EFE9" stroke-width="8" fill="none" stroke-linecap="round"><path class="cn" d="M4 36V20Q4 4 20 4h22"/><path class="cn" d="M197 4h22q16 0 16 16v16"/><path class="cn" d="M235 64v16q0 16-16 16h-22"/><path class="cn" d="M42 96H20Q4 96 4 80V64"/></g><circle id="idot" cx="26" cy="26" r="7" fill="#E01B3A"/></svg><button class="skip" id="skip">SKIP ▸</button></div>
-<div id="flash"></div>
-<script>
-(function(){
-var intro=document.getElementById('intro'),seen=false;
-try{seen=sessionStorage.getItem('kf-intro')==='1'}catch(e){}
-if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches||!Element.prototype.animate){intro.remove();return}
-try{sessionStorage.setItem('kf-intro','1')}catch(e){}
-intro.hidden=false;document.documentElement.style.overflow='hidden';
-var word=document.getElementById('iword'),timers=[],ended=false;
-'KROEZEFILMS'.split('').forEach(function(c){var s=document.createElement('span');s.textContent=c;word.appendChild(s)});
-function done(flash){if(ended)return;ended=true;timers.forEach(clearTimeout);if(flash){var f=document.getElementById('flash');f.classList.add('on');setTimeout(function(){f.remove()},800)}intro.remove();document.documentElement.style.overflow='';document.body.classList.add('intro-done')}
-document.getElementById('skip').onclick=function(){done(false)};
-function run(){if(ended)return;
- var S=.62,OUT='cubic-bezier(.22,1,.36,1)',IO='cubic-bezier(.76,0,.24,1)';
- function A(el,kf,o){return el.animate(kf,Object.assign({fill:'both'},o))}
- var L=[].slice.call(word.children),R=L.map(function(x){return x.getBoundingClientRect()}),
- gk=document.getElementById('gk').getBoundingClientRect(),gf=document.getElementById('gf').getBoundingClientRect(),
- gh=document.getElementById('ghost').getBoundingClientRect(),gx=innerWidth/2-(gh.left+gh.width/2),gy=innerHeight/2-(gh.top+gh.height/2);
- A(word,[{letterSpacing:'.9em',marginRight:'-.9em',opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0)',offset:.35},{letterSpacing:'0em',marginRight:'0em',opacity:1,filter:'blur(0)'}],{duration:1300*S,easing:OUT});
- var M0=1450*S,MD=750*.75;
- function to(i,t){var r=R[i];return 'translate('+(t.left+gx-r.left)+'px,'+(t.top+gy-r.top)+'px) scale('+(t.width/r.width)+','+(t.height/r.height)+')'}
- L.forEach(function(x,i){x.style.transformOrigin='0 0';
-  if(i===0)A(x,[{transform:'none'},{transform:to(0,gk)}],{duration:MD,delay:M0,easing:IO});
-  else if(i===6)A(x,[{transform:'none'},{transform:to(6,gf)}],{duration:MD,delay:M0,easing:IO});
-  else{var t=i<6?R[0]:R[6];A(x,[{transform:'none',opacity:1,filter:'blur(0)'},{transform:'translateX('+(t.left-R[i].left)+'px) scale(.6)',opacity:0,filter:'blur(6px)'}],{duration:MD*.8,delay:M0+Math.abs(i-(i<6?0:6))*25*S,easing:IO})}});
- var C0=M0+MD-250*S,dir=[[-1,-1],[1,-1],[1,1],[-1,1]];
- [].slice.call(document.querySelectorAll('#intro .cn')).forEach(function(p,i){A(p,[{transform:'translate('+dir[i][0]*40+'px,'+dir[i][1]*30+'px)',opacity:0},{transform:'none',opacity:1}],{duration:650*.8,delay:C0+i*40*S,easing:OUT})});
- var d=document.getElementById('idot');A(d,[{opacity:0,transform:'scale(0)',transformOrigin:'26px 26px'},{opacity:1,transform:'scale(1.4)',transformOrigin:'26px 26px',offset:.6},{opacity:1,transform:'scale(1)',transformOrigin:'26px 26px'}],{duration:400,delay:C0+500*S,easing:OUT});
- timers.push(setTimeout(function(){done(true)},C0+950));
-}
-(document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(function(r){setTimeout(r,1200)})]):Promise.resolve()).then(run);
-timers.push(setTimeout(function(){done(false)},6000));
-})();
-</script>
 <header translate="no" class="notranslate"><a class="logo" href="#top" aria-label="kroezefilms home"><img src="assets/logo-x10.svg" alt="kroezefilms logo" width="25" height="28"><span>KROEZEFILMS</span></a>
 <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button></header>
 <nav id="menu" translate="no" class="notranslate" aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><div class="msoc"><a class="soc" href="https://www.instagram.com/kroezefilms/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a><a class="soc" href="https://www.linkedin.com/in/jesse-kroeze-950210451/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="8" r="1.3" fill="currentColor"/><path d="M8 11v6M11.5 17v-6M11.5 13.6c0-1.6 1.1-2.6 2.5-2.6s2.5 1 2.5 2.8V17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a><a class="soc mail" href="mailto:jesse@kroezefilms.nl" aria-label="E-mail jesse@kroezefilms.nl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><span>jesse@kroezefilms.nl</span></a></div></nav>
@@ -183,6 +150,7 @@ timers.push(setTimeout(function(){done(false)},6000));
 </div>
 </div>
 
+<div class="mgap" aria-hidden="true"><span>Cinematic video · Jesse Kroeze · Deventer</span><i></i></div>
 <section id="work"><span class="mono">01 · Selected work</span><h2>Work</h2>
 <div class="grid">
 <a class="card" href="work/project-01.html"><div class="thumb" style="padding:0;overflow:hidden;position:relative"><wistia-player media-id="rskwoatrgy" role="img" aria-label="Promo video for Jort Filmt" autoplay="true" muted="true" end-video-behavior="loop" controls-visible-on-load="false" playbar="false" big-play-button="false" play-button="false" volume-control="false" settings-control="false" fullscreen-control="false" aspect="1.7777777777777777" style="width:100%;height:100%;pointer-events:none"></wistia-player><span class="view mono">View project →</span></div><h3>Jort Filmt</h3><div class="meta"><b>Promo</b></div></a>
